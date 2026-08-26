@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cielo — el tiempo, tal como se ve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="sky-canvas"></canvas>
+  <div class="sky-gradient" id="sky-gradient"></div>
+  <div class="grain"></div>
+
+  <main class="app">
+
+    <!-- ===== Logo ===== -->
+    <div class="logo-wrap">
+      <img src="logo.png" alt="T2fly" class="logo-img">
+    </div>
+
+    <!-- ===== Buscador ===== -->
+    <header class="topbar">
+      <form class="search" id="search-form" autocomplete="off">
+        <input type="text" id="search-input" placeholder="Buscar ciudad…" aria-label="Buscar ciudad">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19l-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+        <button type="button" id="locate-btn" aria-label="Usar mi ubicación" title="Usar mi ubicación">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3H23v2h-2.06A9 9 0 0 1 13 20.94V23h-2v-2.06A9 9 0 0 1 3.06 13H1v-2h2.06A9 9 0 0 1 11 3.06V1h2v2.06A9 9 0 0 1 20.94 11zM12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/></svg>
+        </button>
+      </form>
+      <div class="results" id="results"></div>
+    </header>
+
+    <!-- ===== Estado de carga / error ===== -->
+    <div class="state-msg" id="state-msg" hidden></div>
+
+    <!-- ===== Hero: condición actual ===== -->
+    <section class="hero" id="hero" hidden>
+      <div class="hero-top">
+        <p class="place" id="place-name">—</p>
+        <p class="meta-line" id="meta-line">—</p>
+      </div>
+
+      <div class="hero-main">
+        <div class="temp-block">
+          <span class="temp-num" id="temp-num">--</span>
+          <span class="temp-unit">°</span>
+        </div>
+        <div class="condition-block">
+          <span class="condition-glyph" id="condition-glyph">—</span>
+          <span class="condition-text" id="condition-text">—</span>
+          <span class="feels-like" id="feels-like">—</span>
+        </div>
+      </div>
+
+      <!-- Franja tipo METAR: datos crudos, monoespaciados -->
+      <div class="metar" id="metar">
+        <span class="metar-item"><span class="metar-k">VIENTO</span><span class="metar-v" id="m-wind">—</span></span>
+        <span class="metar-item"><span class="metar-k">HUM</span><span class="metar-v" id="m-hum">—</span></span>
+        <span class="metar-item"><span class="metar-k">PRESIÓN</span><span class="metar-v" id="m-pres">—</span></span>
+        <span class="metar-item"><span class="metar-k">UV</span><span class="metar-v" id="m-uv">—</span></span>
+        <span class="metar-item"><span class="metar-k">VISIB</span><span class="metar-v" id="m-vis">—</span></span>
+      </div>
+    </section>
+
+    <!-- ===== Franja horaria ===== -->
+    <section class="hourly-wrap" id="hourly-wrap" hidden>
+      <h2 class="section-label">Próximas horas</h2>
+      <div class="hourly" id="hourly"></div>
+    </section>
+
+    <!-- ===== Isobara decorativa ===== -->
+    <svg class="isobar" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path id="isobar-path" d="M0,30 C150,10 300,50 450,30 C600,10 750,50 900,30 C1050,10 1150,30 1200,25" />
+    </svg>
+
+    <!-- ===== 7 días ===== -->
+    <section class="daily-wrap" id="daily-wrap" hidden>
+      <h2 class="section-label">7 días</h2>
+      <div class="daily" id="daily"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Datos: Open-Meteo</span>
+      <span class="dot">·</span>
+      <span id="updated-at">—</span>
+    </footer>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
