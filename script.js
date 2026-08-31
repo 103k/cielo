@@ -39,52 +39,72 @@ const els = {
 };
 
 /* ---------------------------------------------------------
-   Tabla WMO weather code -> { glifo, texto, familia }
+   Iconos de línea propios (sustituyen al emoji: trazo uniforme,
+   mismo lenguaje visual que los iconos de búsqueda/isobara)
+   --------------------------------------------------------- */
+const ICONS = {
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>`,
+  sunCloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.2a4 4 0 0 1 4 3.9"/><circle cx="8.3" cy="6.3" r="3" stroke-dasharray="1 0"/><path d="M6.2 19h10.4a3.6 3.6 0 0 0 .5-7.16A5 5 0 0 0 8 10.2a3.6 3.6 0 0 0-1.8 8.8z"/></svg>`,
+  cloudSun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="7.2" r="2.6"/><path d="M7.2 2.6v1.4M7.2 10.4v1.2M2.6 7.2h1.4M11.6 7.6l-1 1M3.6 11.2l1-1"/><path d="M9 19h9.4a3.4 3.4 0 0 0 .4-6.78A4.7 4.7 0 0 0 10.3 11a3.4 3.4 0 0 0-1.3 8z"/></svg>`,
+  cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5h11a3.75 3.75 0 0 0 .5-7.47A5.2 5.2 0 0 0 8 9.7a3.9 3.9 0 0 0-1.5 8.8z"/></svg>`,
+  fog: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 9.5h11.5a3.2 3.2 0 1 0-.6-6.34A4.6 4.6 0 0 0 7.3 6.2"/><path d="M3.5 13.5h17M3.5 17.5h17M6 21.5h12"/></svg>`,
+  rain: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5h11a3.75 3.75 0 0 0 .5-7.47A5.2 5.2 0 0 0 8 5.7a3.9 3.9 0 0 0-1.5 8.8z"/><path d="M8.5 17.5l-1.2 3M12.5 17.5l-1.2 3M16.5 17.5l-1.2 3"/></svg>`,
+  snow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13.5h11a3.75 3.75 0 0 0 .5-7.47A5.2 5.2 0 0 0 8 4.7a3.9 3.9 0 0 0-1.5 8.8z"/><path d="M12 16.5v6M9.3 18l5.4 3M14.7 18l-5.4 3"/></svg>`,
+  storm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5h10.6a3.65 3.65 0 0 0 .4-7.28A5.1 5.1 0 0 0 8 5.6a3.8 3.8 0 0 0-1.5 6.9z"/><path d="M13 13.5l-3 5h3.4l-2.6 5"/></svg>`,
+};
+
+/* ---------------------------------------------------------
+   Tabla WMO weather code -> { icono, texto, familia }
    La "familia" decide paleta de cielo y partículas.
    --------------------------------------------------------- */
 const WMO = {
-  0:  { glyph:"☀", text:"Cielo despejado", family:"clear" },
-  1:  { glyph:"🌤", text:"Mayormente despejado", family:"clear" },
-  2:  { glyph:"⛅", text:"Parcialmente nublado", family:"cloud" },
-  3:  { glyph:"☁", text:"Cubierto", family:"cloud" },
-  45: { glyph:"🌫", text:"Niebla", family:"fog" },
-  48: { glyph:"🌫", text:"Niebla escarchada", family:"fog" },
-  51: { glyph:"🌦", text:"Llovizna ligera", family:"rain" },
-  53: { glyph:"🌦", text:"Llovizna", family:"rain" },
-  55: { glyph:"🌧", text:"Llovizna densa", family:"rain" },
-  56: { glyph:"🌧", text:"Llovizna helada", family:"rain" },
-  57: { glyph:"🌧", text:"Llovizna helada densa", family:"rain" },
-  61: { glyph:"🌧", text:"Lluvia ligera", family:"rain" },
-  63: { glyph:"🌧", text:"Lluvia", family:"rain" },
-  65: { glyph:"🌧", text:"Lluvia intensa", family:"rain" },
-  66: { glyph:"🌧", text:"Lluvia helada", family:"rain" },
-  67: { glyph:"🌧", text:"Lluvia helada intensa", family:"rain" },
-  71: { glyph:"🌨", text:"Nevada ligera", family:"snow" },
-  73: { glyph:"🌨", text:"Nevada", family:"snow" },
-  75: { glyph:"❄", text:"Nevada intensa", family:"snow" },
-  77: { glyph:"❄", text:"Granos de nieve", family:"snow" },
-  80: { glyph:"🌦", text:"Chubascos ligeros", family:"rain" },
-  81: { glyph:"🌧", text:"Chubascos", family:"rain" },
-  82: { glyph:"🌧", text:"Chubascos violentos", family:"rain" },
-  85: { glyph:"🌨", text:"Chubascos de nieve", family:"snow" },
-  86: { glyph:"❄", text:"Chubascos de nieve intensos", family:"snow" },
-  95: { glyph:"⛈", text:"Tormenta", family:"storm" },
-  96: { glyph:"⛈", text:"Tormenta con granizo", family:"storm" },
-  99: { glyph:"⛈", text:"Tormenta con granizo intenso", family:"storm" },
+  0:  { icon:"sun",      text:"Cielo despejado", family:"clear" },
+  1:  { icon:"sunCloud", text:"Mayormente despejado", family:"clear" },
+  2:  { icon:"cloudSun", text:"Parcialmente nublado", family:"cloud" },
+  3:  { icon:"cloud",    text:"Cubierto", family:"cloud" },
+  45: { icon:"fog",      text:"Niebla", family:"fog" },
+  48: { icon:"fog",      text:"Niebla escarchada", family:"fog" },
+  51: { icon:"rain",     text:"Llovizna ligera", family:"rain" },
+  53: { icon:"rain",     text:"Llovizna", family:"rain" },
+  55: { icon:"rain",     text:"Llovizna densa", family:"rain" },
+  56: { icon:"rain",     text:"Llovizna helada", family:"rain" },
+  57: { icon:"rain",     text:"Llovizna helada densa", family:"rain" },
+  61: { icon:"rain",     text:"Lluvia ligera", family:"rain" },
+  63: { icon:"rain",     text:"Lluvia", family:"rain" },
+  65: { icon:"rain",     text:"Lluvia intensa", family:"rain" },
+  66: { icon:"rain",     text:"Lluvia helada", family:"rain" },
+  67: { icon:"rain",     text:"Lluvia helada intensa", family:"rain" },
+  71: { icon:"snow",     text:"Nevada ligera", family:"snow" },
+  73: { icon:"snow",     text:"Nevada", family:"snow" },
+  75: { icon:"snow",     text:"Nevada intensa", family:"snow" },
+  77: { icon:"snow",     text:"Granos de nieve", family:"snow" },
+  80: { icon:"rain",     text:"Chubascos ligeros", family:"rain" },
+  81: { icon:"rain",     text:"Chubascos", family:"rain" },
+  82: { icon:"rain",     text:"Chubascos violentos", family:"rain" },
+  85: { icon:"snow",     text:"Chubascos de nieve", family:"snow" },
+  86: { icon:"snow",     text:"Chubascos de nieve intensos", family:"snow" },
+  95: { icon:"storm",    text:"Tormenta", family:"storm" },
+  96: { icon:"storm",    text:"Tormenta con granizo", family:"storm" },
+  99: { icon:"storm",    text:"Tormenta con granizo intenso", family:"storm" },
 };
 
 function wmoInfo(code){
-  return WMO[code] || { glyph:"—", text:"Desconocido", family:"cloud" };
+  return WMO[code] || { icon:"cloud", text:"Desconocido", family:"cloud" };
 }
 
-/* paletas de cielo por familia + franja horaria (día/atardecer/noche) */
+function iconSvg(name){
+  return ICONS[name] || ICONS.cloud;
+}
+
+/* paletas de cielo por familia + franja horaria (día/atardecer/noche)
+   tonos cálidos, en sintonía con la madera/crema del logo */
 const SKY_PALETTES = {
-  clear:  { day:["#2E6BB8","#7FB8E0","#0B1220"], dusk:["#4A2E6B","#D97757","#0B1220"], night:["#0B1220","#182238","#0B1220"] },
-  cloud:  { day:["#3D5470","#8A99AB","#0B1220"], dusk:["#3A3450","#8C7AE6","#0B1220"], night:["#0B1220","#1A2233","#0B1220"] },
-  fog:    { day:["#4A5560","#9AA5AC","#0B1220"], dusk:["#413C4A","#7A7488","#0B1220"], night:["#0B1220","#181D24","#0B1220"] },
-  rain:   { day:["#1F3B57","#4FB3BF","#0B1220"], dusk:["#26283F","#3A7CA5","#0B1220"], night:["#0B1220","#131F30","#0B1220"] },
-  snow:   { day:["#3E4E63","#C9D6E3","#0B1220"], dusk:["#38344C","#9AAFC9","#0B1220"], night:["#0B1220","#1B2436","#0B1220"] },
-  storm:  { day:["#232A3D","#6B5CA5","#0B1220"], dusk:["#1E1B2E","#4A3F63","#0B1220"], night:["#0B0B14","#161226","#0B1220"] },
+  clear:  { day:["#7A4A1F","#E7AE5C","#140D08"], dusk:["#5C2A1C","#C06B3B","#140D08"], night:["#140D08","#2A1B10","#140D08"] },
+  cloud:  { day:["#4A3B2C","#B3A187","#140D08"], dusk:["#3E2A28","#8B6A52","#140D08"], night:["#140D08","#241811","#140D08"] },
+  fog:    { day:["#443B30","#A79A85","#140D08"], dusk:["#3A2E2A","#7A6858","#140D08"], night:["#140D08","#1F1712","#140D08"] },
+  rain:   { day:["#22343A","#5AA39A","#140D08"], dusk:["#2A2430","#4A7A82","#140D08"], night:["#140D08","#161F1D","#140D08"] },
+  snow:   { day:["#453E39","#CDC0AC","#140D08"], dusk:["#382E30","#9C8B82","#140D08"], night:["#140D08","#221C1D","#140D08"] },
+  storm:  { day:["#2A2130","#8874A0","#140D08"], dusk:["#201823","#5C4A63","#140D08"], night:["#0E0A10","#1D1620","#140D08"] },
 };
 
 function timeOfDay(hour){
@@ -176,7 +196,7 @@ function drawParticles(){
   ctx.clearRect(0,0,w,h);
 
   if(currentFamily === "rain" || currentFamily === "storm"){
-    ctx.strokeStyle = "rgba(220,235,255,1)";
+    ctx.strokeStyle = "rgba(205,214,214,1)";
     ctx.lineWidth = 1;
     for(const p of particles){
       ctx.globalAlpha = p.opacity;
@@ -188,7 +208,7 @@ function drawParticles(){
       if(p.y > h){ p.y = -20; p.x = Math.random()*w; }
     }
   } else if(currentFamily === "snow"){
-    ctx.fillStyle = "#F5F7FA";
+    ctx.fillStyle = "#F4EBDB";
     for(const p of particles){
       ctx.globalAlpha = p.opacity;
       ctx.beginPath();
@@ -198,7 +218,7 @@ function drawParticles(){
       if(p.y > h){ p.y = -10; p.x = Math.random()*w; }
     }
   } else if(currentFamily === "fog"){
-    ctx.fillStyle = "#A7B0C0";
+    ctx.fillStyle = "#B3A187";
     for(const p of particles){
       ctx.globalAlpha = p.opacity;
       ctx.beginPath();
@@ -209,7 +229,7 @@ function drawParticles(){
     }
   } else {
     // clear / cloud: motas de luz ambientales muy sutiles
-    ctx.fillStyle = "#FFE8C2";
+    ctx.fillStyle = "#E7AE5C";
     for(const p of particles){
       const flick = 0.5 + 0.5*Math.sin(p.phase);
       ctx.globalAlpha = p.opacity * flick;
@@ -382,7 +402,7 @@ function renderWeather(data, label, lat, lon){
   els.metaLine.textContent = capitalize(dateFmt.format(new Date(data.current.time)));
 
   els.tempNum.textContent = Math.round(cur.temperature_2m);
-  els.conditionGlyph.textContent = info.glyph;
+  els.conditionGlyph.innerHTML = iconSvg(info.icon);
   els.conditionText.textContent = info.text;
   els.feelsLike.textContent = `Sensación ${Math.round(cur.apparent_temperature)}°`;
 
@@ -415,7 +435,7 @@ function renderHourly(hourly, nowISO){
     card.className = "hour-card" + (i === 0 ? " now" : "");
     card.innerHTML = `
       <span class="hour-time">${i === 0 ? "Ahora" : hourFmt.format(new Date(t))}</span>
-      <span class="hour-glyph">${info.glyph}</span>
+      <span class="hour-glyph">${iconSvg(info.icon)}</span>
       <span class="hour-temp">${Math.round(hourly.temperature_2m[idx])}°</span>
     `;
     els.hourly.appendChild(card);
@@ -439,7 +459,7 @@ function renderDaily(daily){
     row.className = "day-row";
     row.innerHTML = `
       <span class="day-name">${i === 0 ? "Hoy" : capitalize(dayFmt.format(new Date(t)))}</span>
-      <span class="day-glyph">${info.glyph}</span>
+      <span class="day-glyph">${iconSvg(info.icon)}</span>
       <span class="day-bar-track">
         <span class="day-bar-fill" style="left:${leftPct}%; width:${widthPct}%;"></span>
       </span>
