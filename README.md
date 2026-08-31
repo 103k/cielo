@@ -2,7 +2,7 @@
 
 Una app del tiempo minimalista donde el fondo respira el clima real: el degradado y las partículas (lluvia, nieve, niebla, luz) cambian según la condición meteorológica y la hora del lugar consultado.
 
-**[Ver demo](#)** · HTML / CSS / JS puro, sin dependencias ni build.
+** HTML / CSS / JS puro, sin dependencias ni build.
 
 ## Características
 
@@ -24,13 +24,6 @@ No hace falta instalar nada. Basta con abrir `index.html` en el navegador, o ser
 python3 -m http.server 8000
 # luego visita http://localhost:8000
 ```
-
-## Desplegar en GitHub Pages
-
-1. Sube este repositorio a GitHub.
-2. Ve a **Settings → Pages**.
-3. En "Source", selecciona la rama `main` y la carpeta `/ (root)`.
-4. Guarda y espera unos minutos: tu app estará en `https://tu-usuario.github.io/tu-repo/`.
 
 ## Estructura
 
